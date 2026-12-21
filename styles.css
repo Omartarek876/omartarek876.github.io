@@ -97,9 +97,9 @@ ol.v3-method li:before{content:counter(m,decimal-leading-zero);position:absolute
   .v3-hero .v3-eyebrow{order:1}
   .v3-hero h1{order:2}
   .v3-hero .v3-role{order:3}
-  .v3-heroside{order:4;margin:24px 0 6px}
-  .v3-hero .v3-about{order:5;margin-top:18px}
-  .v3-hero .v3-cta{order:6}
+  .v3-hero .v3-cta{order:4;margin-top:22px}
+  .v3-heroside{order:5;margin:22px 0 6px}
+  .v3-hero .v3-about{order:6;margin-top:18px}
 }
 
 /* mobile nav: one row, links scroll sideways */
@@ -111,4 +111,57 @@ ol.v3-method li:before{content:counter(m,decimal-leading-zero);position:absolute
   .v3-links::-webkit-scrollbar{display:none}
   .v3-links a{white-space:nowrap;font-size:11px;padding:6px 6px}
   .v3-links a:after{display:none}
+}
+
+/* ---- figures strip: every number below is stated in his CV ---- */
+.v3-stats{position:relative;z-index:2;padding:10px 0 2px}
+.v3-statsrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.v3-stat{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.v3-stat:hover{transform:translateY(-3px);border-color:#2dd4bf73;background:#ffffff0a}
+.v3-stat b{display:block;font-family:var(--mono);font-size:29px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.v3-stat b:after{content:"";display:block;width:24px;height:3px;border-radius:3px;margin:10px 0 9px;background:var(--grad)}
+.v3-stat .l{display:block;font-size:12.5px;font-weight:750;color:var(--ink)}
+.v3-stat .s{display:block;font-size:11px;color:var(--ink3);margin-top:3px;line-height:1.45}
+@media (max-width:640px){.v3-statsrow{grid-template-columns:1fr 1fr;gap:8px}.v3-stat{padding:13px}.v3-stat b{font-size:23px}.v3-stat .s{font-size:10px}}
+
+/* ---- hero WhatsApp action ---- */
+.v3-btn.v3-wa{gap:9px;font-weight:700}
+.v3-btn.v3-wa svg{width:16px;height:16px;flex:0 0 auto;fill:currentColor}
+
+/* ---- motion: scroll reveals, counting figures, life in the hero ---- */
+.js .v3-reveal{opacity:0;transform:translateY(24px);animation:none;transition:opacity .55s ease,transform .62s cubic-bezier(.2,.7,.2,1)}
+.js .v3-reveal.is-in{opacity:1;transform:none}
+.v3-run{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.v3-run:hover{transform:translateY(-4px);border-color:#2dd4bf66;box-shadow:0 22px 50px #00000073}
+.v3-runbars i{transform-origin:center;transform:scaleY(.12);animation:v3barin .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes v3barin{to{transform:scaleY(1)}}
+.v3-runbars i:nth-child(1){animation-delay:0.04s}
+.v3-runbars i:nth-child(2){animation-delay:0.08s}
+.v3-runbars i:nth-child(3){animation-delay:0.12s}
+.v3-runbars i:nth-child(4){animation-delay:0.16s}
+.v3-runbars i:nth-child(5){animation-delay:0.20s}
+.v3-runbars i:nth-child(6){animation-delay:0.24s}
+.v3-runbars i:nth-child(7){animation-delay:0.28s}
+.v3-runbars i:nth-child(8){animation-delay:0.32s}
+.v3-runbars i:nth-child(9){animation-delay:0.36s}
+.v3-runbars i:nth-child(10){animation-delay:0.40s}
+.v3-runbars i:nth-child(11){animation-delay:0.44s}
+.v3-runbars i:nth-child(12){animation-delay:0.48s}
+.v3-runbars i:nth-child(13){animation-delay:0.52s}
+.v3-runbars i:nth-child(14){animation-delay:0.56s}
+.v3-runbars i:nth-child(15){animation-delay:0.60s}
+.v3-runbars i:nth-child(16){animation-delay:0.64s}
+.v3-runbars i:nth-child(17){animation-delay:0.68s}
+.v3-runbars i:nth-child(18){animation-delay:0.72s}
+.v3-runbars i:nth-child(19){animation-delay:0.76s}
+.v3-runbars i:nth-child(20){animation-delay:0.80s}
+.v3-runfile:after{content:"";display:inline-block;width:5px;height:9px;margin-left:3px;vertical-align:-1px;background:var(--teal);animation:v3caret 1.15s steps(1,end) infinite}
+@keyframes v3caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+.v3-runstate{animation:v3statepulse 2.8s ease-in-out infinite}
+@keyframes v3statepulse{0%,100%{box-shadow:0 0 0 0 #2dd4bf00}50%{box-shadow:0 0 0 4px #2dd4bf1f}}
+@media (prefers-reduced-motion: reduce){
+ .js .v3-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .v3-runbars i{animation:none!important;transform:none!important}
+ .v3-runfile:after,.v3-runstate{animation:none!important}
+ .v3-run:hover,.v3-stat:hover{transform:none}
 }
